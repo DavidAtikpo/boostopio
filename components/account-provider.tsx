@@ -13,6 +13,7 @@ type Account = {
   pro: boolean
   /** Moyens de paiement configurés sur le serveur. */
   providers: Provider[]
+  admin: boolean
   refresh: () => Promise<void>
   history: Saved[]
   syncError: ErrorKey | null
@@ -38,6 +39,7 @@ export default function AccountProvider({ children }: { children: ReactNode }) {
   const [email, setEmail] = useState<string | null | undefined>(undefined)
   const [proUntil, setProUntil] = useState<string | null>(null)
   const [providers, setProviders] = useState<Provider[]>([])
+  const [admin, setAdmin] = useState(false)
   const [history, setHistory] = useState<Saved[]>([])
   const [syncError, setSyncError] = useState<ErrorKey | null>(null)
 
@@ -55,6 +57,7 @@ export default function AccountProvider({ children }: { children: ReactNode }) {
     setSyncError(key)
     if (key === 'auth') {
       setEmail(null)
+      setAdmin(false)
       setHistory(readHistory())
     }
   }
@@ -71,10 +74,11 @@ export default function AccountProvider({ children }: { children: ReactNode }) {
   }
 
   async function load() {
-    const account = await api<{ email: string | null; proUntil: string | null; providers: Provider[] }>('/api/account', undefined, 'GET')
+    const account = await api<{ email: string | null; proUntil: string | null; providers: Provider[]; admin?: boolean }>('/api/account', undefined, 'GET')
     setEmail(account.email)
     setProUntil(account.proUntil)
     setProviders(account.providers)
+    setAdmin(Boolean(account.admin))
     return account
   }
 
@@ -112,6 +116,7 @@ export default function AccountProvider({ children }: { children: ReactNode }) {
     setSyncError(null)
     setEmail(null)
     setProUntil(null)
+    setAdmin(false)
   }
 
   async function refresh() {
@@ -129,5 +134,5 @@ export default function AccountProvider({ children }: { children: ReactNode }) {
     forget()
   }
 
-  return <AccountContext value={{ email, proUntil, pro: isActive(proUntil), providers, refresh, history, syncError, save, erase, signedIn, signOut, removeAccount }}>{children}</AccountContext>
+  return <AccountContext value={{ email, proUntil, pro: isActive(proUntil), providers, admin, refresh, history, syncError, save, erase, signedIn, signOut, removeAccount }}>{children}</AccountContext>
 }

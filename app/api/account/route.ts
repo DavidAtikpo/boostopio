@@ -1,3 +1,4 @@
+import { isAdmin } from '@/lib/admin'
 import { currentUser, signOut } from '@/lib/auth'
 import { configured, confirmPending } from '@/lib/billing'
 import { query } from '@/lib/db'
@@ -7,7 +8,7 @@ export async function GET() {
   try {
     const user = await currentUser()
     const proUntil = user ? ((await confirmPending(user.id)) ?? user.proUntil ?? null) : null
-    return Response.json({ email: user?.email ?? null, proUntil, providers: configured() })
+    return Response.json({ email: user?.email ?? null, proUntil, providers: configured(), admin: isAdmin(user) })
   } catch (error) {
     console.error('account', (error as { code?: string }).code ?? 'unknown')
     return fail('failed', 502)

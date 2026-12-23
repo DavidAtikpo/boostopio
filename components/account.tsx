@@ -30,6 +30,7 @@ function SignIn({ lang }: { lang: Lang }) {
         const account = await api<{ email: string }>('/api/auth/verify', { email, code })
         await signedIn(account.email)
         if (next === 'pro') router.push('/pro')
+        if (next === 'admin') router.push('/admin')
       } else {
         await api('/api/auth/code', { email, lang })
         setSent(true)
@@ -68,7 +69,7 @@ function SignIn({ lang }: { lang: Lang }) {
 export default function Account({ lang }: { lang: Lang }) {
   const t = copy[lang]
   const a = t.account
-  const { email, pro, proUntil, history, syncError, erase, signOut, removeAccount } = useAccount()
+  const { email, pro, proUntil, admin, history, syncError, erase, signOut, removeAccount } = useAccount()
   const [asking, setAsking] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<ErrorKey | null>(null)
@@ -99,6 +100,7 @@ export default function Account({ lang }: { lang: Lang }) {
         <h2>{t.pro.status}</h2>
         <p>{pro ? `${t.pro.active} ${new Date(proUntil!).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' })}.` : t.pro.freePlan}</p>
         <Link className={pro ? 'text-link' : 'btn small'} href="/pro">{pro ? t.pro.extend : t.pro.cta}</Link>
+        {admin && <p><Link className="text-link" href="/admin">{t.nav.admin}</Link></p>}
       </section>
 
       <section className="history">

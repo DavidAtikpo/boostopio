@@ -59,9 +59,10 @@ Sans compte, l’historique reste dans le navigateur. Avec un compte, les 200 de
 | `DATABASE_URL` | Comptes et historique (PostgreSQL) |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `SMTP_FROM_EMAIL` | Codes de connexion et formulaire de contact |
 | `CONTACT_EMAIL` | Destinataire du formulaire de contact |
+| `ADMIN_EMAILS` | Adresses autorisées à `/admin` (séparées par une virgule). À défaut, `CONTACT_EMAIL` |
 | `FEDAPAY_SECRET_KEY`, `FEDAPAY_MODE` | Paiement Mobile Money (`live` ou `sandbox`) |
 | `STRIPE_SECRET_KEY` | Paiement par carte |
-| `SITE_URL` | Adresse publique du site, pour le retour après paiement (ex. `https://boostopio.pro`) |
+| `SITE_URL` | Adresse publique du site, pour le retour après paiement (ex. `https://www.boostopio.pro`) |
 
 ## Limites d’usage
 

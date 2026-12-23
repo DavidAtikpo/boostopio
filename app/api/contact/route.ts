@@ -1,3 +1,4 @@
+import { saveMessage } from '@/lib/admin'
 import { fail, guard } from '@/lib/guard'
 import { mailReady, sendMail } from '@/lib/mail'
 
@@ -12,14 +13,19 @@ export async function POST(request: Request) {
   // Champ invisible : seul un robot le remplit.
   if (body.website) return Response.json({ ok: true })
 
-  const to = process.env.CONTACT_EMAIL
-  if (!mailReady() || !to) return fail('config', 503)
-
   const blocked = guard(request, 'contact', 5, 100)
   if (blocked) return blocked
 
   try {
-    await sendMail({ to, replyTo: { name, address: email }, subject: `Boostopio · message de ${name}`, text: `${message}\n\n${name}\n${email}` })
+    await saveMessage(name, email, message)
+    const to = process.env.CONTACT_EMAIL
+    if (mailReady() && to) {
+      try {
+        await sendMail({ to, replyTo: { name, address: email }, subject: `Boostopio · message de ${name}`, text: `${message}\n\n${name}\n${email}` })
+      } catch (error) {
+        console.error('contact-mail', (error as { code?: string }).code ?? 'unknown')
+      }
+    }
     return Response.json({ ok: true })
   } catch (error) {
     console.error('contact', (error as { code?: string }).code ?? 'unknown')

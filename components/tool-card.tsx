@@ -1,10 +1,10 @@
 import Link from 'next/link'
-import { AlignLeft, CalendarDays, Clapperboard, FileArchive, Hash, Image as Picture, Lightbulb, type LucideIcon, PencilLine, Scaling, Smartphone, SquarePlay, Type, UserRound } from 'lucide-react'
+import { AlignLeft, CalendarDays, Clapperboard, FileArchive, Film, Hash, Image as Picture, Lightbulb, type LucideIcon, PencilLine, Scaling, Smartphone, SquarePlay, Type, UserRound } from 'lucide-react'
 import type { Lang } from '@/lib/i18n'
 import { findTool, type ToolId } from '@/lib/tools'
 
 export const icons: Record<ToolId, LucideIcon> = {
-  caption: AlignLeft, hashtags: Hash, ideas: Lightbulb, planner: CalendarDays, post: Picture, thumbnail: SquarePlay, story: Smartphone,
+  caption: AlignLeft, hashtags: Hash, ideas: Lightbulb, planner: CalendarDays, post: Picture, thumbnail: SquarePlay, story: Smartphone, video: Film,
   resize: Scaling, script: Clapperboard, youtube: Type, bio: UserRound, rewrite: PencilLine, compress: FileArchive,
 }
 

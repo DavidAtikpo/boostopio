@@ -15,7 +15,7 @@ const fr: Record<LegalId, LegalDoc> = {
       {
         title: '1. L’éditeur et le service',
         blocks: [
-          { p: 'Boostopio est un site web qui permet de rédiger des textes pour les réseaux sociaux, de créer des visuels et de compresser ou redimensionner des images. L’éditeur est joignable via la page Contact.' },
+          { p: 'Boostopio est un site web qui permet de rédiger des textes pour les réseaux sociaux, de créer des visuels et des vidéos, et de compresser ou redimensionner des images. L’éditeur est joignable via la page Contact.' },
           { p: 'Le service est proposé en français et en anglais. Il est utilisable sans compte pour la plupart des outils. Un compte est nécessaire pour retrouver l’historique sur tous vos appareils, et pour souscrire à l’offre Pro.' },
         ],
       },
@@ -51,16 +51,16 @@ const fr: Record<LegalId, LegalDoc> = {
       {
         title: '5. Contenus, IA et propriété',
         blocks: [
-          { p: 'Vous restez propriétaire des textes, photos et logos que vous fournissez. Vous garantissez disposer des droits nécessaires pour les utiliser.' },
+          { p: 'Vous restez propriétaire des textes, photos, vidéos, fichiers audio et logos que vous fournissez. Vous garantissez disposer des droits nécessaires pour les utiliser.' },
           { p: 'Les textes générés le sont par un service d’intelligence artificielle (Anthropic), à partir de votre sujet et des options choisies. Ils peuvent contenir des approximations. Vous devez les relire avant toute publication. Vous êtes seul responsable de ce que vous publiez sur les réseaux sociaux.' },
           { p: 'Les modèles graphiques, mises en page, marques et le site lui-même restent la propriété de l’éditeur. Vous pouvez utiliser les visuels exportés pour votre communication, y compris professionnelle, tant que les photos et logos importés vous appartiennent.' },
           { p: 'Il est interdit d’utiliser le service pour produire un contenu illicite, diffamatoire, discriminatoire, trompeur, ou pour contourner les quotas, extraire le service de façon automatisée abusive, ou nuire à d’autres utilisateurs.' },
         ],
       },
       {
-        title: '6. Images',
+        title: '6. Images et vidéos',
         blocks: [
-          { p: 'La compression et le redimensionnement se font dans votre navigateur : le fichier ne quitte pas votre appareil.' },
+          { p: 'La compression, le redimensionnement et le montage vidéo (y compris l’audio et le Direct caméra) se font dans votre navigateur : le fichier ne quitte pas votre appareil. Le flux caméra et micro n’est pas envoyé sur nos serveurs.' },
           { p: 'Si vous demandez un lien de partage d’un visuel (offre Pro), l’image est envoyée à Cloudinary et devient accessible à toute personne disposant du lien.' },
         ],
       },
@@ -110,6 +110,7 @@ const fr: Record<LegalId, LegalDoc> = {
           ] },
           { p: 'Formulaire de contact : nom, e-mail, message, envoyés par e-mail à l’équipe.' },
           { p: 'Lien de partage Pro : le fichier visuel est hébergé chez Cloudinary.' },
+          { p: 'Les photos, vidéos et fichiers audio importés dans les créateurs de visuels et de vidéos restent sur votre appareil, sauf si vous demandez un lien de partage.' },
           { p: 'Nous ne demandons pas de mot de passe. Nous ne vendons pas vos données. Nous n’utilisons pas de publicité ciblée ni de traceurs publicitaires.' },
         ],
       },
@@ -258,7 +259,7 @@ const en: Record<LegalId, LegalDoc> = {
       {
         title: '1. Publisher and service',
         blocks: [
-          { p: 'Boostopio is a website to write social-network copy, design visuals and compress or resize images. The publisher can be reached via the Contact page.' },
+          { p: 'Boostopio is a website to write social-network copy, design visuals and videos, and compress or resize images. The publisher can be reached via the Contact page.' },
           { p: 'The service is offered in French and English. Most tools work without an account. An account is required to keep your history on every device, and to subscribe to Pro.' },
         ],
       },
@@ -294,16 +295,16 @@ const en: Record<LegalId, LegalDoc> = {
       {
         title: '5. Content, AI and ownership',
         blocks: [
-          { p: 'You keep ownership of the texts, photos and logos you provide. You warrant that you have the rights to use them.' },
+          { p: 'You keep ownership of the texts, photos, videos, audio files and logos you provide. You warrant that you have the rights to use them.' },
           { p: 'Generated texts come from an AI service (Anthropic), based on your topic and options. They may be imperfect. Proofread before posting. You alone are responsible for what you publish.' },
           { p: 'Graphic templates, layouts, trademarks and the site itself remain the publisher’s property. You may use exported visuals for your communication, including business use, provided imported photos and logos are yours.' },
           { p: 'You must not use the service for unlawful, defamatory, discriminatory or misleading content, to bypass quotas, to scrape the service abusively, or to harm other users.' },
         ],
       },
       {
-        title: '6. Images',
+        title: '6. Images and videos',
         blocks: [
-          { p: 'Compression and resizing run in your browser: the file does not leave your device.' },
+          { p: 'Compression, resizing and video editing (including audio and live camera) run in your browser: the file does not leave your device. The camera and microphone stream is not sent to our servers.' },
           { p: 'If you request a share link (Pro), the visual is uploaded to Cloudinary and anyone with the link can open it.' },
         ],
       },
@@ -353,6 +354,7 @@ const en: Record<LegalId, LegalDoc> = {
           ] },
           { p: 'Contact form: name, email, message, sent by email to the team.' },
           { p: 'Pro share link: the visual file is hosted on Cloudinary.' },
+          { p: 'Photos, videos and audio files imported into the visual and video makers stay on your device, unless you request a share link.' },
           { p: 'We do not ask for a password. We do not sell your data. We do not run targeted ads or advertising trackers.' },
         ],
       },

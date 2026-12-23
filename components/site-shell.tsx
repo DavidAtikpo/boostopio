@@ -7,6 +7,7 @@ import { Menu, X } from 'lucide-react'
 import { useAccount } from '@/components/account-provider'
 import Brand from '@/components/brand'
 import ToolSide from '@/components/tool-side'
+import { bindCameraHalt, cutCameras } from '@/lib/camera-session'
 import { copy, type Lang } from '@/lib/i18n'
 import { findTool, tools, type ToolId } from '@/lib/tools'
 
@@ -17,14 +18,19 @@ export const useLang = () => useContext(LangContext)
 export default function SiteShell({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Lang>('fr')
   const [open, setOpen] = useState(false)
-  const { email, pro } = useAccount()
+  const { email, pro, admin } = useAccount()
   const t = copy[lang]
   const path = usePathname()
   const tool = tools.find((item) => item.id === path.split('/').filter(Boolean)[0])
 
   useEffect(() => {
+    bindCameraHalt()
     if (localStorage.getItem('tcc-lang') === 'en') setLang('en')
   }, [])
+
+  useEffect(() => {
+    if (!path.startsWith('/video')) cutCameras()
+  }, [path])
 
   useEffect(() => {
     document.documentElement.lang = lang
@@ -56,6 +62,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
           <div className="brand-line">
             <Brand />
             {tool && <p className="page-name">{tool[lang]}</p>}
+            {path.startsWith('/admin') && !tool && <p className="page-name">{t.nav.admin}</p>}
           </div>
           <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="nav" aria-label={open ? t.nav.close : t.nav.menu} onClick={() => setOpen(!open)}>
             {open ? <X aria-hidden /> : <Menu aria-hidden />}
@@ -67,6 +74,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
             <Link href="/compress">{t.nav.compress}</Link>
             <Link href="/contact">{t.nav.contact}</Link>
             {!pro && <Link className="pro-link" href="/pro">{t.nav.pro}</Link>}
+            {admin && <Link href="/admin">{t.nav.admin}</Link>}
             <Link href="/account">{email ? t.nav.account : t.nav.signIn}</Link>
             <button type="button" className="lang" lang={lang === 'fr' ? 'en' : 'fr'} onClick={toggleLang}>{t.nav.switchTo}</button>
             <Link className="btn" href="/caption">{t.nav.start}</Link>
@@ -85,7 +93,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
             <Brand />
             <p>{t.footer.text}</p>
           </div>
-          <div><h2>{t.footer.create}</h2><ul>{(['caption', 'planner', 'post', 'story', 'script'] as const).map(footerLink)}</ul></div>
+          <div><h2>{t.footer.create}</h2><ul>{(['caption', 'planner', 'post', 'story', 'video'] as const).map(footerLink)}</ul></div>
           <div><h2>{t.footer.improve}</h2><ul>{(['rewrite', 'bio', 'resize', 'compress'] as const).map(footerLink)}</ul></div>
           <div>
             <h2>{t.footer.site}</h2>

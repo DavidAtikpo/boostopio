@@ -57,6 +57,7 @@ export default function Pro({ lang }: { lang: Lang }) {
     [p.rows.templates, String(freeTemplates), `${p.all} (${templates.length})`],
     [p.rows.models, String(limits.free.models), String(limits.pro.models)],
     [p.rows.share, '—', p.yes],
+    [p.rows.live, '3', p.all],
     [p.rows.tools, p.unlimited, p.unlimited],
   ]
 

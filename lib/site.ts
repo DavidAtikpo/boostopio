@@ -2,15 +2,15 @@ import { copy } from '@/lib/i18n'
 import { legalMeta } from '@/lib/legal'
 import { tools } from '@/lib/tools'
 
-/** Adresse publique. En production, définir SITE_URL (ex. https://boostopio.pro). */
+/** Adresse publique. En production, définir SITE_URL (ex. https://www.boostopio.pro). */
 export function siteUrl() {
-  return (process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://boostopio.pro').replace(/\/$/, '')
+  return (process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://www.boostopio.pro').replace(/\/$/, '')
 }
 
 export const siteName = 'Boostopio'
 export const siteTitle = 'Boostopio · Créez vos publications pour les réseaux sociaux'
 export const siteDescription =
-  'Légendes, hashtags, calendrier éditorial, visuels et compression d’images pour Instagram, YouTube, TikTok, Facebook, LinkedIn et X. Gratuit et sans compte.'
+  'Légendes, hashtags, calendrier éditorial, visuels, vidéos et compression d’images pour Instagram, YouTube, TikTok, Facebook, LinkedIn et X. Gratuit et sans compte.'
 
 export const publicPaths = ['/', '/pro', '/contact', '/conditions', '/confidentialite', '/rgpd', ...tools.map((tool) => `/${tool.id}`)] as const
 
@@ -99,11 +99,11 @@ export function llmsTxt() {
     '',
     `> ${siteDescription}`,
     '',
-    'Site bilingue français / anglais pour créer des publications, des visuels et compresser des images pour Instagram, YouTube, TikTok, Facebook, LinkedIn et X. Gratuit pour commencer, sans compte obligatoire. Les textes sont générés par IA (Anthropic). Les images sont traitées dans le navigateur.',
+    'Site bilingue français / anglais pour créer des publications, des visuels, des vidéos et compresser des images pour Instagram, YouTube, TikTok, Facebook, LinkedIn et X. Gratuit pour commencer, sans compte obligatoire. Les textes sont générés par IA (Anthropic). Les images et les vidéos sont traitées dans le navigateur.',
     '',
     '## Pages',
     '',
-    `- [Accueil](${base}/): présentation des 13 outils, modèles de visuels, fonctionnement, FAQ`,
+    `- [Accueil](${base}/): présentation des 14 outils, modèles de visuels et de vidéos, fonctionnement, FAQ`,
     `- [Offre Pro](${base}/pro): tous les modèles, 100 textes par jour, liens de partage. Paiement unique Mobile Money ou carte, sans renouvellement automatique`,
     `- [Contact](${base}/contact): écrire à l’équipe`,
     `- [Conditions d’utilisation](${base}${legalMeta.terms.path})`,
@@ -134,7 +134,7 @@ export function llmsFullTxt() {
     '',
     '1. L’utilisateur choisit un réseau (Instagram, YouTube, TikTok, Facebook, LinkedIn, X) et décrit un sujet.',
     '2. L’outil texte propose trois versions, éditables, à copier ou télécharger. Le calendrier éditorial couvre 7 jours et s’exporte en CSV.',
-    '3. L’outil visuel part d’un modèle : textes, couleurs, police, photo, logo, puis export PNG aux dimensions du réseau.',
+    '3. L’outil visuel part d’un modèle : textes, couleurs, police, photo, logo, puis export PNG aux dimensions du réseau. L’outil vidéo a deux modes. Montage : modèle, effets, coupe, audio, export. Direct : la caméra s’allume, un conteneur affiche une image ou une vidéo à gauche, à droite ou en incrustation, on change de plan, on enregistre. Les plans Pro et le plan Avancé (taille et position du conteneur) demandent l’offre Pro.',
     '4. Un bouton « En faire un visuel » reprend le texte généré (titre et sous-titre) dans le créateur de publications.',
     '',
     '## Offre',
